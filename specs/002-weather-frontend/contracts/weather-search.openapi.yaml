@@ -1,0 +1,94 @@
+openapi: 3.1.0
+info:
+  title: Weather Search API Contract
+  version: 0.1.0
+paths:
+  /api/weather:
+    get:
+      summary: Search current weather by city name
+      parameters:
+        - in: query
+          name: city
+          required: true
+          schema:
+            type: string
+            minLength: 2
+        - in: query
+          name: unit
+          required: false
+          schema:
+            type: string
+            enum: [celsius, fahrenheit]
+      responses:
+        '200':
+          description: Weather search succeeded
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WeatherSearchResult'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: City not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '502':
+          description: Upstream weather provider failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+components:
+  schemas:
+    WeatherSearchResult:
+      type: object
+      required: [query, location, current, fetchedAt]
+      properties:
+        query:
+          type: string
+        fetchedAt:
+          type: string
+          format: date-time
+        location:
+          type: object
+          required: [name, country, latitude, longitude]
+          properties:
+            name:
+              type: string
+            region:
+              type: string
+            country:
+              type: string
+            latitude:
+              type: number
+            longitude:
+              type: number
+        current:
+          type: object
+          required:
+            [conditionLabel, iconCode, temperatureCelsius, temperatureFahrenheit, humidityPercent, windSpeedKph]
+          properties:
+            conditionLabel:
+              type: string
+            iconCode:
+              type: string
+            temperatureCelsius:
+              type: number
+            temperatureFahrenheit:
+              type: number
+            humidityPercent:
+              type: number
+            windSpeedKph:
+              type: number
+    ErrorResponse:
+      type: object
+      required: [message]
+      properties:
+        message:
+          type: string
