@@ -4,6 +4,7 @@
 
 - Node.js 20 LTS
 - npm 10+
+- React runtime installed through project dependencies via Remix 2 and React 18
 
 ## Initial Setup
 
@@ -30,6 +31,7 @@ npm run dev
 
 ```bash
 npm run test
+npm run build
 npm run test:e2e
 ```
 
@@ -39,3 +41,11 @@ npm run test:e2e
 2. Complete the changed workflow end to end and confirm the flow is at least 20% faster.
 3. Interrupt the workflow mid-task, reload or leave the page, and confirm the saved session resumes correctly.
 4. Trigger an unsupported state and confirm the user sees a clear explanation and next step.
+5. Open `/change-summary` and confirm the in-scope, unchanged, and out-of-scope summaries match the workflow behavior.
+
+## Current Validation Status
+
+- `npm run lint`: passing
+- `npm run typecheck`: passing
+- `npm test`: passing
+- `npm run build`: passing

@@ -27,7 +27,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/WorkflowSession'
+                $ref: '#/components/schemas/WorkflowActionResponse'
   /workflow-sessions/{sessionId}:
     get:
       summary: Load an existing workflow session for resume
@@ -40,7 +40,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/WorkflowSession'
+                $ref: '#/components/schemas/WorkflowActionResponse'
         '404':
           description: Session not found
     patch:
@@ -73,7 +73,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/WorkflowSession'
+                $ref: '#/components/schemas/WorkflowActionResponse'
   /workflow-sessions/{sessionId}/complete:
     post:
       summary: Complete a workflow session successfully
@@ -86,7 +86,13 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/WorkflowSession'
+                $ref: '#/components/schemas/WorkflowCompleteResponse'
+        '422':
+          description: Workflow cannot be completed until required fields are provided
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkflowActionResponse'
 components:
   parameters:
     SessionId:
@@ -96,6 +102,20 @@ components:
       schema:
         type: string
   schemas:
+    WorkflowActionResponse:
+      type: object
+      properties:
+        session:
+          $ref: '#/components/schemas/WorkflowSession'
+        feedback:
+          $ref: '#/components/schemas/UserFeedback'
+    WorkflowCompleteResponse:
+      allOf:
+        - $ref: '#/components/schemas/WorkflowActionResponse'
+        - type: object
+          properties:
+            benchmarkSummary:
+              $ref: '#/components/schemas/BenchmarkSummary'
     WorkflowSession:
       type: object
       required:
@@ -129,3 +149,26 @@ components:
         completedAt:
           type: string
           format: date-time
+    UserFeedback:
+      type: object
+      properties:
+        message:
+          type: string
+        nextActionLabel:
+          type: string
+        nextActionTarget:
+          type: string
+        state:
+          type: string
+          enum: [resumable, success, unavailable]
+    BenchmarkSummary:
+      type: object
+      properties:
+        baselineDurationMs:
+          type: number
+        currentDurationMs:
+          type: number
+        improvementPercent:
+          type: number
+        targetMet:
+          type: boolean

@@ -7,7 +7,7 @@
 
 ## Summary
 
-Implement the application change as a greenfield full-stack web workflow that reduces core-task completion time by at least 20% while preserving partial progress for interrupted sessions. The technical approach uses a single TypeScript codebase on Node.js with Remix, SQLite-backed workflow session persistence, and Vitest plus Playwright coverage for speed, recovery, and scope-boundary validation.
+Implement the application change as a greenfield full-stack web workflow that reduces core-task completion time by at least 20% while preserving partial progress for interrupted sessions. The technical approach uses a single TypeScript codebase on Node.js with Remix, React 18, SQLite-backed workflow session persistence, and Vitest plus Playwright coverage for speed, recovery, and scope-boundary validation.
 
 ## Technical Context
 
@@ -18,7 +18,7 @@ Implement the application change as a greenfield full-stack web workflow that re
 -->
 
 **Language/Version**: TypeScript 5.x on Node.js 20 LTS  
-**Primary Dependencies**: Remix 2, React 19, Drizzle ORM, Zod  
+**Primary Dependencies**: Remix 2, React 18, Drizzle ORM, Zod  
 **Storage**: SQLite for resumable workflow-session persistence  
 **Testing**: Vitest for unit/component logic, Playwright for end-to-end workflow validation  
 **Target Platform**: Modern desktop and mobile browsers backed by a Node.js web server

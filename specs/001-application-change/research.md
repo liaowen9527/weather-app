@@ -8,10 +8,10 @@
   - Separate React frontend plus Node API: rejected because it adds network and deployment complexity before the feature scope is proven.
   - Desktop or mobile-first application: rejected because the specification only requires application users to complete a core task faster and does not justify platform-specific delivery cost.
 
-## Decision 2: Standardize on TypeScript 5.x and Node.js 20 LTS
+## Decision 2: Standardize on TypeScript 5.x, Node.js 20 LTS, and React 18
 
-- Decision: Use TypeScript 5.x running on Node.js 20 LTS for all application code.
-- Rationale: One language across UI, server routes, and validation reduces coordination cost in an empty repository and supports fast iteration for a feature that must be measured against completion-time goals.
+- Decision: Use TypeScript 5.x running on Node.js 20 LTS with Remix 2 and React 18 for all application code.
+- Rationale: One language across UI, server routes, and validation reduces coordination cost in an empty repository and supports fast iteration for a feature that must be measured against completion-time goals. React 18 is selected because the published Remix 2 toolchain in this repository currently peers against React 18 rather than React 19.
 - Alternatives considered:
   - Python plus separate frontend: rejected because multi-language coordination is unnecessary for the initial scope.
   - Pure client-side JavaScript: rejected because resumable progress and validation benefit from typed server-side handling.
