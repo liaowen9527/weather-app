@@ -1,0 +1,131 @@
+openapi: 3.1.0
+info:
+  title: Workflow Session Contract
+  version: 0.1.0
+  description: Contract for creating, saving, resuming, and completing workflow sessions for the application change feature.
+paths:
+  /workflow-sessions:
+    post:
+      summary: Start a new workflow session
+      operationId: createWorkflowSession
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - workflowId
+              properties:
+                workflowId:
+                  type: string
+                userKey:
+                  type: string
+      responses:
+        '201':
+          description: Workflow session created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkflowSession'
+  /workflow-sessions/{sessionId}:
+    get:
+      summary: Load an existing workflow session for resume
+      operationId: getWorkflowSession
+      parameters:
+        - $ref: '#/components/parameters/SessionId'
+      responses:
+        '200':
+          description: Existing session returned
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkflowSession'
+        '404':
+          description: Session not found
+    patch:
+      summary: Save progress for a workflow session
+      operationId: updateWorkflowSession
+      parameters:
+        - $ref: '#/components/parameters/SessionId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - status
+                - currentStep
+                - progressPayload
+              properties:
+                status:
+                  type: string
+                  enum: [active, interrupted, resumable, unsupported]
+                currentStep:
+                  type: string
+                progressPayload:
+                  type: object
+                  additionalProperties: true
+      responses:
+        '200':
+          description: Workflow session updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkflowSession'
+  /workflow-sessions/{sessionId}/complete:
+    post:
+      summary: Complete a workflow session successfully
+      operationId: completeWorkflowSession
+      parameters:
+        - $ref: '#/components/parameters/SessionId'
+      responses:
+        '200':
+          description: Workflow session marked completed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkflowSession'
+components:
+  parameters:
+    SessionId:
+      name: sessionId
+      in: path
+      required: true
+      schema:
+        type: string
+  schemas:
+    WorkflowSession:
+      type: object
+      required:
+        - sessionId
+        - workflowId
+        - status
+        - currentStep
+        - startedAt
+        - lastSavedAt
+      properties:
+        sessionId:
+          type: string
+        workflowId:
+          type: string
+        userKey:
+          type: string
+        status:
+          type: string
+          enum: [active, interrupted, resumable, completed, unsupported]
+        currentStep:
+          type: string
+        progressPayload:
+          type: object
+          additionalProperties: true
+        startedAt:
+          type: string
+          format: date-time
+        lastSavedAt:
+          type: string
+          format: date-time
+        completedAt:
+          type: string
+          format: date-time
